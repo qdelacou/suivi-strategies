@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-08T23:40+01:00",
+ "maj": "2026-12-09T05:59+01:00",
  "seance": "2026-12-08",
  "prochaine": "2026-12-09",
  "pea": {
@@ -44,7 +44,7 @@
   "coupe_circuit": false,
   "levier_seance": 0.4397417128310645,
   "coupe_circuit_actif": false,
-  "es": 7251.25,
+  "es": 7216.25,
   "eurusd": 1.08672034740448,
   "mes_point_usd": 5,
   "seuils": {
