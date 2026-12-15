@@ -210,7 +210,7 @@ footer a { color: inherit; }
       <ul class="changes" id="orders"><li class="empty">Chargement…</li></ul>
       <button type="button" class="more" id="more" hidden>Afficher plus</button>
     </div>
-    <p class="note" id="pf-hyp">Hypothèses : ordres exécutés comme le prévoit la stratégie (LQQ à la clôture d'Euronext le lendemain du signal, futures juste avant la clôture américaine), cours réels de LQQ, de l'ETF managed futures (MFEH) et du S&amp;P 500 dividendes compris, coût de portage des futures au taux américain, liquidités et ETF monétaire au taux de la BCE, frais estimés inclus, sans impôt. En attendant la connexion à tes comptes IBKR.</p>
+    <p class="note" id="pf-hyp">Hypothèses : ordres exécutés comme le prévoit la stratégie, le lendemain du signal en fin de séance européenne, aux cours de clôture réels de LQQ (Euronext), de QQQ3 (Milan, en euros) et de l'ETF managed futures (MFEH) ; ETF monétaire du PEA au taux de la BCE ; frais estimés inclus (0,15 % par ordre) ; sans impôt. En attendant la connexion à tes comptes IBKR.</p>
   </section>
 
   <div class="cols">
@@ -245,16 +245,13 @@ footer a { color: inherit; }
     <article class="card" id="cto">
       <div class="card-head">
         <div class="row1"><h2>CTO de la société</h2><span class="badge" id="cto-badge"></span></div>
-        <p>Futures S&amp;P 500 (MES) + ETF managed futures · chez IBKR</p>
+        <p>QQQ3 (Nasdaq-100 ×3) + ETF managed futures · même signal que le PEA · chez IBKR</p>
       </div>
       <div class="target">
-        <div class="big"><b id="cto-big">–</b><span>de levier sur les futures</span><span class="chg" id="cto-chg"></span></div>
-        <p class="cap" id="cto-expo-cap"></p>
-        <div class="track" aria-hidden="true"><i id="cto-expo"></i><u id="cto-100"></u></div>
-        <p class="note">Les futures portent sur la valeur totale du compte. Le trait marque 100&nbsp;%, l'échelle va jusqu'à 4×.</p>
-        <p class="cap">Répartition du compte</p>
+        <div class="big"><b id="cto-big">–</b><span>de QQQ3</span><span class="chg" id="cto-chg"></span></div>
         <div class="bar" id="cto-bar" aria-hidden="true"></div>
         <div class="legend-row" id="cto-legend"></div>
+        <p class="note" id="cto-expo-cap"></p>
       </div>
       <div class="block">
         <h3>Ton compte aujourd'hui</h3>
@@ -266,9 +263,8 @@ footer a { color: inherit; }
         <details class="sub"><summary>Détail des indicateurs</summary><ul class="why" id="cto-why"></ul></details>
       </div>
       <div class="block">
-        <h3>Qu'est-ce qui le ferait changer ?</h3>
-        <svg class="gauge" id="cto-gauge" role="img" aria-label="Zone de maintien du levier"></svg>
-        <p class="lead" id="cto-gauge-txt"></p>
+        <h3>Qu'est-ce qui la ferait changer ?</h3>
+        <p class="lead" id="cto-next-lead"></p>
         <details class="sub"><summary>Tous les seuils</summary><ul class="next" id="cto-next"></ul></details>
       </div>
     </article>
@@ -287,9 +283,9 @@ footer a { color: inherit; }
       </div>
     </div>
     <div class="chartbox">
-      <h3>PEA · Nasdaq-100 et part de LQQ</h3>
+      <h3>PEA et CTO · Nasdaq-100 et part de LQQ / QQQ3</h3>
       <div class="legend-row">
-        <span><i class="sw" style="background:var(--st0)"></i>100&nbsp;% LQQ</span>
+        <span><i class="sw" style="background:var(--st0)"></i>100&nbsp;%</span>
         <span><i class="sw" style="background:var(--st1)"></i>50&nbsp;%, marché agité</span>
         <span><i class="sw" style="background:var(--st2)"></i>50&nbsp;%, frein rapide</span>
         <span><i class="sw" style="background:var(--st3)"></i>0&nbsp;%</span>
@@ -299,21 +295,7 @@ footer a { color: inherit; }
       <div class="xaxis" id="xa-pea"><span></span><span></span><span></span></div>
       <p class="stats" id="st-pea"></p>
     </div>
-    <div class="chartbox" style="border-top:1px solid var(--line);padding-top:14px">
-      <h3>CTO · S&amp;P 500 et levier des futures</h3>
-      <div class="legend-row">
-        <span><i class="sw" style="background:var(--st0)"></i>3× à 4×</span>
-        <span><i class="sw" style="background:var(--st1)"></i>2× à 3×</span>
-        <span><i class="sw" style="background:var(--st2)"></i>1× à 2×</span>
-        <span><i class="sw" style="background:var(--st3)"></i>moins de 1×</span>
-        <span><i class="dash-sw"></i>levier calculé</span>
-      </div>
-      <div class="readout" id="ro-cto"></div>
-      <div class="chart" id="ch-cto"></div>
-      <div class="xaxis" id="xa-cto"><span></span><span></span><span></span></div>
-      <p class="stats" id="st-cto"></p>
-    </div>
-    <p class="note">Le fond se colore quand la stratégie réduit sa position : jaune, puis orange, puis rouge quand elle coupe. En bas, le trait donne la part de LQQ ou le levier retenu. Glisse le doigt sur un graphique pour lire une date ; pince pour zoomer. Échelle logarithmique en haut : une même hauteur correspond à une même variation en %.</p>
+    <p class="note">Le PEA et le CTO suivent le même signal : la part de LQQ dans le PEA et celle de QQQ3 dans le CTO sont toujours identiques. Le fond se colore quand la stratégie réduit sa position : jaune, puis orange, puis rouge quand elle coupe. En bas, le trait donne la part retenue. Glisse le doigt sur un graphique pour lire une date ; pince pour zoomer. Échelle logarithmique en haut : une même hauteur correspond à une même variation en %.</p>
   </section>
 
   <details class="rules">
@@ -331,15 +313,11 @@ footer a { color: inherit; }
   <details class="rules">
     <summary>Comment marche la stratégie du CTO</summary>
     <ul>
-      <li>La moitié du compte en ETF managed futures, l'autre moitié en liquidités qui servent de marge. Les futures S&amp;P 500 (contrats micro MES) portent sur la valeur totale du compte.</li>
-      <li><b>Levier calculé</b> chaque soir : 40&nbsp;% ÷ la plus forte des volatilités du S&amp;P 500 sur 10 et 20 séances, plafonné à 4×. Marché calme → levier élevé ; marché agité → levier faible.</li>
-      <li><b>Tendance</b> : si le S&amp;P 500 clôture plus de 2&nbsp;% sous sa moyenne des 200 dernières séances, le levier calculé est divisé par 4, jusqu'à un retour à plus de 1&nbsp;% au-dessus.</li>
-      <li><b>Zone de maintien</b> : le levier retenu ne change que si le levier calculé s'en écarte de plus de 1. Il prend alors la valeur calculée du jour. Ça évite de trader pour de petites variations. Cette règle porte sur le levier de la stratégie, pas sur ton nombre de contrats.</li>
-      <li><b>Contrats</b> : nombre de MES = levier × valeur du compte en dollars ÷ (5 × cours de l'ES), arrondi. Entre deux changements de levier, on ajuste seulement quand l'écart atteint 1 contrat.</li>
-      <li><b>Frein de krach</b> : levier 0 après 3 clôtures à plus de 14&nbsp;% sous le plus haut sur 12 mois et sous la moyenne des 200 séances.</li>
-      <li><b>Coupe-circuit</b> : si le S&amp;P 500 touche −5&nbsp;% dans la journée, un ordre conditionnel placé à l'avance chez IBKR ramène le levier à 1× ; on reprend le levier de la stratégie le lendemain juste avant la clôture. Une alerte t'avertit aussi sur ton téléphone.</li>
-      <li><b>ETF managed futures</b> : retour à 50&nbsp;% du compte chaque 1er janvier, ou dès que les liquidités tombent sous 10&nbsp;% du compte.</li>
-      <li><b>Quand agir</b> : le levier se change le lendemain du signal, juste avant la clôture américaine.</li>
+      <li>Même règle et même signal que le PEA (simulateur « QQQ3 et LQQ ») : 100&nbsp;%, 50&nbsp;% ou 0&nbsp;% du compte en <b>QQQ3</b> (WisdomTree NASDAQ-100 3x Daily Leveraged), le reste dans l'<b>ETF managed futures</b> (MFEH ou DBMFE) au lieu de l'ETF monétaire.</li>
+      <li>Levier du compte : 3× à 100&nbsp;% de QQQ3, 1,5× à 50&nbsp;%, 0 à 0&nbsp;%. Pas de futures ni d'options : aucun risque de liquidation ni d'appel de marge.</li>
+      <li><b>Quand agir</b> : le même jour que pour le PEA, le lendemain du signal, de préférence entre 17 h et 17 h 25 : un ordre sur QQQ3 (Milan, en euros) et l'ordre inverse sur l'ETF managed futures.</li>
+      <li><b>Pas de coupe-circuit</b> et pas de rééquilibrage entre deux ordres : les deux parts évoluent avec les cours. Les versements se répartissent selon la part du moment.</li>
+      <li><b>Impôt</b> : l'ETF managed futures est imposé chaque année sur sa hausse ; QQQ3, titre de créance, en principe seulement à la vente (à confirmer avec l'expert-comptable). La simulation du site est faite sans impôt.</li>
     </ul>
   </details>
 
@@ -354,7 +332,7 @@ footer a { color: inherit; }
   const nf0 = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
   const nf1 = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const nf2 = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const eur = v => nf0.format(Math.round(v)) + " €";
+  const eur = v => nf0.format(Math.round(v) || 0) + " €";
   const eurS = v => (v > 0 ? "+" : v < 0 ? "−" : "") + nf0.format(Math.round(Math.abs(v))) + " €";
   const pct = (x, sign) => (sign && x > 0 ? "+" : x < 0 ? "−" : "") + nf1.format(Math.abs(x * 100)) + " %";
   const pct0 = x => nf0.format(Math.round(x * 100)) + " %";
@@ -382,9 +360,7 @@ footer a { color: inherit; }
 
   // ----------------------------------------------------------------- états (couleurs : clair → jaune → orange → rouge)
   const etatPea = (p, f) => p >= 1 ? 0 : p > 0 ? (f ? 2 : 1) : 3;
-  const etatCto = l => l >= 3 ? 0 : l >= 2 ? 1 : l >= 1 ? 2 : 3;
   const libPea = ["Tout va bien", "Prudence : marché agité", "Frein rapide", "Position coupée"];
-  const libCto = l => l >= 3 ? "Tout va bien" : l >= 2 ? "Prudence" : l >= 1 ? "Levier réduit" : l > 0 ? "Levier très réduit" : "Position coupée";
   const stCol = i => css("--st" + i);
   function badge(id, i, txt) { const b = $(id); b.textContent = ""; const d = el("i"); d.style.background = stCol(i); b.append(d, document.createTextNode(txt)); }
 
@@ -395,7 +371,7 @@ footer a { color: inherit; }
     cto: +(store.get("suivi-pf-cto") || 100000)
   });
   const tauxEur = d => { let r = P.taux_bce[0][1]; for (const [dd, v] of P.taux_bce) if (dd <= d) r = v; return Math.max(0, r - 0.1) / 100; };
-  const debutMin = () => [P.debut, P.lqq.d[0], P.mf.d[0], P.us.d[1]].reduce((a, b) => a > b ? a : b);
+  const debutMin = () => [P.debut, P.lqq.d[0], P.mf.d[0], P.qqq3.d[0], P.us.d[1]].reduce((a, b) => a > b ? a : b);
 
   function simPea(debut, V0) {
     const q = P.lqq, u = P.us, FRAIS = 0.0015;            // courtage + écart achat-vente estimés
@@ -422,51 +398,32 @@ footer a { color: inherit; }
     return { L, M, V: L + M, V0, cur, log, vals, last: q.d[q.d.length - 1] };
   }
 
+  // CTO : QQQ3 (cours de Milan, en euros) pour la part du signal, le reste en ETF managed futures ; même calendrier que le PEA
   function simCto(debut, V0) {
-    const u = P.us, n = u.d.length, COMM = 0.62, FRAIS = 0.0015, part = E.cto.seuils.part_mf;   // 0,62 $ par MES et par ordre
-    let k0 = u.d.findIndex(d => d >= debut); if (k0 < 0) return null; if (k0 < 1) k0 = 1;
+    const q = P.qqq3, u = P.us, FRAIS = 0.0015;            // 0,05 % de courtage IBKR + écart achat-vente estimé
     const mfA = d => { const j = ffIdx(P.mf.d, d); return j >= 0 ? P.mf.c[j] : null; };
-    let cash = 0, mf = 0, N = 0, Lapp = null, garde = false; const log = [], vals = [];
-    const ordre = (D, Nn, fx, txt) => { const dn = Nn - N; cash -= COMM * Math.abs(dn) / fx; log.push({ d: D, a: "CTO", t: txt.replace("%A", (dn > 0 ? "achat de " : "vente de ") + Math.abs(dn) + " MES (de " + N + " à " + Nn + ")") }); N = Nn; };
-    for (let k = k0; k < n; k++) {
-      const D = u.d[k], fx = u.fx[k], es = u.es[k];
-      let coupe = false;
-      if (k > k0) {
-        const Vd = cash + mf, esP = u.es[k - 1], fxP = u.fx[k - 1], dt = nbj(u.d[k - 1], D);
-        const rFut = u.tr[k] / u.tr[k - 1] - 1 - u.irx[k - 1] / 100 * dt / 360;     // futures = S&P 500 dividendes compris − taux court
-        const N1 = Math.round(Vd * fxP / (5 * esP)), bas = u.l[k] / u.c[k - 1] - 1;
-        let pnl;
-        if (N > N1 && bas <= -0.05) {                       // coupe-circuit : vente au seuil moins 0,5 % de glissement
-          const xf = Math.min(u.o[k] / u.c[k - 1] - 1, -0.05) - 0.005, reste = (u.c[k] / u.c[k - 1]) / (1 + xf) - 1;
-          pnl = N * 5 * esP * xf + N1 * 5 * esP * (1 + xf) * reste;
-          log.push({ d: D, a: "CTO", t: "Coupe-circuit : le S&P 500 a touché " + pct(bas, true) + ", vente de " + (N - N1) + " MES (de " + N + " à " + N1 + ")." });
-          cash -= COMM * (N - N1) / fx; N = N1; coupe = true;
-        } else pnl = N * 5 * esP * rFut;
-        cash += pnl / fx;
-        const m0 = mfA(u.d[k - 1]), m1 = mfA(D); if (m0 && m1) mf *= m1 / m0;
-        cash += Math.max(0, cash - 10000) * Math.max(0, tauxEur(D) - 0.005) * dt / 360 * Math.min(1, (cash + mf) / 90000);
-      }
-      const Lsig = u.lev[k - 1];                            // signal de la veille, exécuté juste avant la clôture
-      if (k === k0) {
-        mf = V0 * part / (1 + FRAIS); cash = V0 - mf * (1 + FRAIS);
-        const Nn = Math.round(Lsig * V0 * fx / (5 * es)); N = 0; Lapp = Lsig;
-        ordre(D, Nn, fx, "Départ avec " + eur(V0) + " : " + eur(mf) + " d'ETF managed futures, %A, levier " + lev(Lsig) + ".");
-      } else {
-        const V = cash + mf, exact = Lsig * V * fx / (5 * es), Nst = Math.round(exact);
-        if (coupe) garde = true;                             // 1× jusqu'à la clôture du lendemain
-        else if (garde) { garde = false; Lapp = Lsig; if (Nst !== N) ordre(D, Nst, fx, "Reprise après le coupe-circuit : %A, levier " + lev(Lsig) + "."); }
-        else if (Lsig !== Lapp) { const a = Lapp; Lapp = Lsig; ordre(D, Nst, fx, "Levier " + lev(a) + " → " + lev(Lsig) + " : %A."); }
-        else if (Math.abs(N - exact) >= 1) ordre(D, Nst, fx, "Ajustement (le compte a bougé) : %A.");
-        const Vn = cash + mf, an = D.slice(0, 4) !== u.d[k - 1].slice(0, 4);
-        if (an || cash < 0.1 * Vn) {
-          const t = part * Vn, mv = t - mf;
-          if (Math.abs(mv) > 1) { cash -= mv + Math.abs(mv) * FRAIS; mf = t; log.push({ d: D, a: "CTO", t: (mv > 0 ? "Achat de " : "Vente de ") + eur(Math.abs(mv)) + " d'ETF managed futures pour revenir à " + pct0(part) + " (" + (an ? "rééquilibrage annuel" : "liquidités sous 10 %") + ")." }); }
+    const i0 = q.d.findIndex(d => d >= debut); if (i0 < 0) return null;
+    let Q = 0, M = 0, cur = null; const log = [], vals = [];
+    for (let i = i0; i < q.d.length; i++) {
+      const D = q.d[i];
+      if (i > i0) { Q *= q.c[i] / q.c[i - 1]; const m0 = mfA(q.d[i - 1]), m1 = mfA(D); if (m0 && m1) M *= m1 / m0; }
+      let k = ffIdx(u.d, D); if (k >= 0 && u.d[k] === D) k--;   // dernier signal américain avant la clôture européenne
+      if (k >= 0) {
+        const cible = u.pea[k];
+        if (cur === null) {
+          Q = V0 * cible / (1 + FRAIS); M = (V0 - Q * (1 + FRAIS)) / (1 + FRAIS); cur = cible;
+          log.push({ d: D, a: "CTO", t: "Départ avec " + eur(V0) + " : " + eur(Q) + " de QQQ3 (" + pct0(cible) + "), " + eur(M) + " d'ETF managed futures." });
+        } else if (cible !== cur) {
+          const V = Q + M; let mv = cible * V - Q;
+          if (mv > 0) mv = Math.min(mv, M / (1 + 2 * FRAIS));                 // les frais des deux ordres sont pris sur l'ETF vendu
+          Q += mv; M -= mv + Math.abs(mv) * FRAIS * 2;
+          log.push({ d: D, a: "CTO", t: (mv < 0 ? "Vente de " : "Achat de ") + eur(Math.abs(mv)) + " de QQQ3 : " + pct0(cur) + " → " + pct0(cible) + ", " + (mv < 0 ? "achat" : "vente") + " du même montant d'ETF managed futures." });
+          cur = cible;
         }
       }
-      vals.push({ time: D, value: cash + mf });
+      vals.push({ time: D, value: Q + M });
     }
-    const k = n - 1;
-    return { V: cash + mf, V0, cash, mf, N, Lapp, garde, log, vals, es: u.es[k], fx: u.fx[k], last: u.d[k] };
+    return { L: Q, M, V: Q + M, V0, cur, log, vals, last: q.d[q.d.length - 1] };
   }
 
   function simuler() {
@@ -481,13 +438,11 @@ footer a { color: inherit; }
     return { mv: p * SP.V - SP.L, avant: SP.cur, apres: p };
   }
   function attenteCto() {
-    if (!SC) return null; const c = E.cto;
-    if (Math.abs(c.levier - SC.Lapp) < 1e-3 && !SC.garde) return null;
-    const Nn = Math.round(c.levier * SC.V * SC.fx / (5 * SC.es));
-    return { Nn, dn: Nn - SC.N, avant: SC.Lapp, apres: c.levier };
+    if (!SC) return null; const p = E.cto.part; if (p === SC.cur) return null;
+    return { mv: p * SC.V - SC.L, avant: SC.cur, apres: p };
   }
   const changeP = () => E.pea.part !== E.pea.part_veille;
-  const changeC = () => Math.abs(E.cto.levier - E.cto.levier_veille) > 1e-9;
+  const changeC = () => E.cto.part !== E.cto.part_veille;
 
   // ----------------------------------------------------------------- bandeau du jour
   function renderToday() {
@@ -496,12 +451,12 @@ footer a { color: inherit; }
     if (aP || (!SP && changeP())) {
       const p = E.pea, what = aP ? (aP.mv < 0 ? "Vendre " : "Acheter ") + eur(Math.abs(aP.mv)) + " de LQQ (" + pct0(aP.avant) + " → " + pct0(aP.apres) + ")"
         : "Passer LQQ de " + pct0(p.part_veille) + " à " + pct0(p.part) + " du PEA";
-      orders.push({ acct: "PEA", what, when: Jour(E.prochaine) + " sur Euronext, de préférence entre 17 h et 17 h 25. " + ((aP ? aP.mv < 0 : p.part < p.part_veille) ? "Le produit de la vente va en ETF monétaire." : "À financer en vendant de l'ETF monétaire."), why: raisonPea() });
+      orders.push({ acct: "PEA", what, when: Jour(E.prochaine) + " sur Euronext, de préférence entre 17 h et 17 h 25. " + ((aP ? aP.mv < 0 : p.part < p.part_veille) ? "Le produit de la vente va en ETF monétaire." : "À financer en vendant de l'ETF monétaire."), why: raisonPea(E.pea) });
     }
     if (aC || (!SC && changeC())) {
-      const c = E.cto, what = aC ? (aC.dn === 0 ? "Garder " + aC.Nn + " MES" : (aC.dn < 0 ? "Vendre " : "Acheter ") + Math.abs(aC.dn) + " MES pour finir à " + aC.Nn) + " (levier " + lev(aC.avant) + " → " + lev(aC.apres) + ")"
-        : "Passer le levier des futures de " + lev(c.levier_veille) + " à " + lev(c.levier);
-      orders.push({ acct: "CTO", what, when: Jour(E.prochaine) + " juste avant la clôture américaine, entre " + c.heure_ordre.replace("–", "et") + " (heure de Paris). Mets ensuite à jour l'ordre conditionnel.", why: SC && SC.garde ? "reprise du levier après le coupe-circuit." : raisonCto() });
+      const c = E.cto, what = aC ? (aC.mv < 0 ? "Vendre " : "Acheter ") + eur(Math.abs(aC.mv)) + " de QQQ3 (" + pct0(aC.avant) + " → " + pct0(aC.apres) + ")"
+        : "Passer QQQ3 de " + pct0(c.part_veille) + " à " + pct0(c.part) + " du CTO";
+      orders.push({ acct: "CTO", what, when: Jour(E.prochaine) + " chez IBKR (QQQ3 à Milan, en euros), de préférence entre 17 h et 17 h 25. " + ((aC ? aC.mv < 0 : c.part < c.part_veille) ? "Le produit de la vente va dans l'ETF managed futures." : "À financer en vendant de l'ETF managed futures."), why: raisonPea(c) });
     }
     for (const a of E.alertes) orders.push({ acct: a.compte, what: a.titre.replace(/^\w+ : /, ""), when: a.texte, why: "" });
 
@@ -509,7 +464,7 @@ footer a { color: inherit; }
     t.className = "today " + (orders.length ? "todo" : "ok");
     head.append(ico, el("h2", Jour(E.prochaine) + (orders.length ? (orders.length > 1 ? " : " + orders.length + " choses à faire" : " : 1 chose à faire") : " : rien à changer")));
     t.append(head);
-    if (!orders.length) { t.append(el("p", "Les deux stratégies gardent la même cible. Aucun ordre à passer.")); return; }
+    if (!orders.length) { t.append(el("p", "La stratégie garde la même cible sur le PEA et le CTO. Aucun ordre à passer.")); return; }
     const ul = el("ul", null, "orders");
     for (const o of orders) {
       const li = el("li"), w = el("div", null, "what");
@@ -520,17 +475,10 @@ footer a { color: inherit; }
     }
     t.append(ul);
   }
-  function raisonPea() {
-    const p = E.pea;
-    if (p.frein_krach) return "frein de krach (Nasdaq-100 à plus de 20 % sous son plus haut sur 12 mois et sous sa moyenne 200 séances).";
+  function raisonPea(p) {
+    if (p.frein_krach) return "frein de krach (Nasdaq-100 à plus de 20 % sous son plus haut sur 12 mois et sous sa moyenne 200 séances).";
     if (p.frein_rapide && p.palier_vol > p.part) return "frein rapide : le Nasdaq-100 est " + pct(p.ecart_haut20, true) + " sous son plus haut des 20 séances.";
     return "volatilité du Nasdaq-100 sur 7 séances à " + pct(p.vol7) + ".";
-  }
-  function raisonCto() {
-    const c = E.cto;
-    if (c.frein_krach) return "frein de krach.";
-    if (!c.tendance_haussiere && c.levier < c.levier_veille) return "S&P 500 passé sous sa moyenne 200 séances : levier divisé par 4.";
-    return "le levier calculé (" + lev2(c.levier_vise) + ") est sorti de la zone de maintien autour de " + lev(c.levier_veille) + ".";
   }
 
   // ----------------------------------------------------------------- mes comptes
@@ -635,142 +583,66 @@ footer a { color: inherit; }
     for (const id of ["pf-debut", "pf-pea", "pf-cto"]) $(id).addEventListener("change", maj);
   }
 
-  // ----------------------------------------------------------------- PEA
-  function renderPea() {
-    const p = E.pea, s = p.seuils, V = SP ? SP.V : null;
-    badge("pea-badge", etatPea(p.part, p.frein_rapide), libPea[etatPea(p.part, p.frein_rapide)]);
-    $("pea-big").textContent = pct0(p.part);
-    $("pea-chg").textContent = changeP() ? "à partir de " + jour(E.prochaine) + " (avant : " + pct0(p.part_veille) + ")" : "";
-    const bar = $("pea-bar"); bar.textContent = "";
-    if (p.part > 0) { const i = el("i"); i.style.width = p.part * 100 + "%"; i.style.background = "var(--accent)"; bar.append(i); }
-    if (p.part < 1) { const i = el("i"); i.style.flex = "1"; i.style.background = "var(--rest)"; bar.append(i); }
-    const lg = $("pea-legend"); lg.textContent = "";
+  // ----------------------------------------------------------------- PEA et CTO (même signal, produits différents)
+  const COMPTES = {
+    pea: { prod: "LQQ", reste: "ETF monétaire", nom: "PEA", lieu: "sur Euronext entre 17 h et 17 h 25", couleur: "var(--accent)", resteCol: "var(--rest)", sim: () => SP, attente: () => attentePea(), change: () => changeP() },
+    cto: { prod: "QQQ3", reste: "ETF managed futures", nom: "CTO", lieu: "chez IBKR (QQQ3 à Milan), entre 17 h et 17 h 25", couleur: "var(--accent)", resteCol: "var(--mf)", sim: () => SC, attente: () => attenteCto(), change: () => changeC() }
+  };
+  function renderPart(k) {
+    const p = E[k], s = p.seuils, C = COMPTES[k], S = C.sim(), V = S ? S.V : null, prod = C.prod;
+    badge(k + "-badge", etatPea(p.part, p.frein_rapide), libPea[etatPea(p.part, p.frein_rapide)]);
+    $(k + "-big").textContent = pct0(p.part);
+    $(k + "-chg").textContent = C.change() ? "à partir de " + jour(E.prochaine) + " (avant : " + pct0(p.part_veille) + ")" : "";
+    const bar = $(k + "-bar"); bar.textContent = "";
+    if (p.part > 0) { const i = el("i"); i.style.width = p.part * 100 + "%"; i.style.background = C.couleur; bar.append(i); }
+    if (p.part < 1) { const i = el("i"); i.style.flex = "1"; i.style.background = C.resteCol; bar.append(i); }
+    const lg = $(k + "-legend"); lg.textContent = "";
     const item = (color, txt) => { const sp = el("span"); const sw = el("i", null, "sw"); sw.style.background = color; sp.append(sw, document.createTextNode(txt)); lg.append(sp); };
-    item("var(--accent)", "LQQ " + pct0(p.part) + (V ? " · " + eur(V * p.part) : ""));
-    item("var(--rest)", "ETF monétaire " + pct0(1 - p.part) + (V ? " · " + eur(V * (1 - p.part)) : ""));
+    item(C.couleur, prod + " " + pct0(p.part) + (V ? " · " + eur(V * p.part) : ""));
+    item(C.resteCol, C.reste + " " + pct0(1 - p.part) + (V ? " · " + eur(V * (1 - p.part)) : ""));
+    if (k === "cto") $("cto-expo-cap").textContent = "Exposition au Nasdaq-100 : " + lev(3 * p.part) + " la valeur du compte (QQQ3 fait 3 fois la variation du jour).";
 
-    const ck = $("pea-checks"); ck.textContent = "";
-    if (!SP) ck.append(check("info", "Simulation indisponible", "Les montants s'afficheront dès que les cours seront disponibles."));
+    const ck = $(k + "-checks"); ck.textContent = "";
+    if (!S) ck.append(check("info", "Simulation indisponible", "Les montants s'afficheront dès que les cours seront disponibles."));
     else {
-      const a = attentePea(), sh = SP.L / SP.V;
-      ck.append(check("info", eur(SP.V) + " : " + eur(SP.L) + " de LQQ (" + pct0(sh) + ") et " + eur(SP.M) + " d'ETF monétaire",
-        "Compte simulé au " + court(SP.last) + ", clôture d'Euronext."));
-      if (a) ck.append(check("todo", (a.mv < 0 ? "Vendre " : "Acheter ") + eur(Math.abs(a.mv)) + " de LQQ " + jour(E.prochaine), "Pour passer à " + pct0(a.apres) + " du PEA, sur Euronext entre 17 h et 17 h 25."));
-      else ck.append(check("ok", "Rien à faire sur le PEA", Math.abs(sh - p.part) < 0.01 ? "Pile sur la cible." : "L'écart avec " + pct0(p.part) + " vient des cours : on ne rééquilibre pas entre deux ordres."));
+      const a = C.attente(), sh = S.L / S.V;
+      ck.append(check("info", eur(S.V) + " : " + eur(S.L) + " de " + prod + " (" + pct0(sh) + ") et " + eur(S.M) + " d'" + C.reste,
+        "Compte simulé au " + court(S.last) + ", clôture européenne."));
+      if (a) ck.append(check("todo", (a.mv < 0 ? "Vendre " : "Acheter ") + eur(Math.abs(a.mv)) + " de " + prod + " " + jour(E.prochaine), "Pour passer à " + pct0(a.apres) + " du " + C.nom + ", " + C.lieu + "."));
+      else ck.append(check("ok", "Rien à faire sur le " + C.nom, Math.abs(sh - p.part) < 0.01 ? "Pile sur la cible." : "L'écart avec " + pct0(p.part) + " vient des cours : on ne rééquilibre pas entre deux ordres."));
     }
 
-    $("pea-why-title").textContent = "Pourquoi " + pct0(p.part) + " ?";
-    const w = $("pea-why"); w.textContent = "";
+    $(k + "-why-title").textContent = "Pourquoi " + pct0(p.part) + " ?";
+    const w = $(k + "-why"); w.textContent = "";
     const pal = p.palier_vol;
     why(w, "Agitation du Nasdaq-100 (volatilité sur 7 séances)", pct(p.vol7),
-      pal === 1 ? "Sous 34 % : pas de limite." : pal === 0.5 ? "Au-dessus de 34 % et pas encore revenue sous 30 % : LQQ limité à 50 %." : "Au-dessus de 60 % et pas encore revenue sous 50 % : LQQ à 0 %.", pal < 1);
+      pal === 1 ? "Sous 34 % : pas de limite." : pal === 0.5 ? "Au-dessus de 34 % et pas encore revenue sous 30 % : " + prod + " limité à 50 %." : "Au-dessus de 60 % et pas encore revenue sous 50 % : " + prod + " à 0 %.", pal < 1);
     why(w, "Recul depuis le plus haut des 20 séances", pct(p.ecart_haut20, true),
-      p.frein_rapide ? "Frein rapide actif : LQQ limité à 50 % (pas une sortie complète). Il se lève quand l'indice revient à moins de 5 % de ce plus haut." : "Frein rapide inactif (il se déclenche au-delà de −10 %).", p.frein_rapide);
-    why(w, "Krach (−20 % sur 12 mois et sous la moyenne 200 séances)", p.frein_krach ? "oui" : "non",
-      p.frein_krach ? "Frein de krach : LQQ à 0 %." : "Pas de frein de krach.", p.frein_krach);
+      p.frein_rapide ? "Frein rapide actif : " + prod + " limité à 50 % (pas une sortie complète). Il se lève quand l'indice revient à moins de 5 % de ce plus haut." : "Frein rapide inactif (il se déclenche au-delà de −10 %).", p.frein_rapide);
+    why(w, "Krach (−20 % sur 12 mois et sous la moyenne 200 séances)", p.frein_krach ? "oui" : "non",
+      p.frein_krach ? "Frein de krach : " + prod + " à 0 %." : "Pas de frein de krach.", p.frein_krach);
     const lim = [];
     if (pal < 1) lim.push("le marché est agité (volatilité " + pct(p.vol7) + ")");
     if (p.frein_rapide) lim.push("le Nasdaq-100 est " + pct(-p.ecart_haut20) + " sous son plus haut des 20 séances (frein rapide)");
-    $("pea-why-lead").textContent = p.frein_krach ? "Frein de krach : le Nasdaq-100 a chuté de plus de 20 % et passé sous sa moyenne 200 séances, donc 0 % de LQQ."
-      : lim.length ? "LQQ " + (p.part === 0 ? "à 0 %" : "limité à 50 %") + " parce que " + lim.join(" et ") + ". Le frein rapide ne fait pas tout vendre : il plafonne LQQ à 50 %."
-      : "Marché calme (volatilité " + pct(p.vol7) + ") et pas de forte baisse récente : 100 % de LQQ.";
+    $(k + "-why-lead").textContent = p.frein_krach ? "Frein de krach : le Nasdaq-100 a chuté de plus de 20 % et passé sous sa moyenne 200 séances, donc 0 % de " + prod + "."
+      : lim.length ? prod + " " + (p.part === 0 ? "à 0 %" : "limité à 50 %") + " parce que " + lim.join(" et ") + ". Le frein rapide ne fait pas tout vendre : il plafonne " + prod + " à 50 %."
+      : "Marché calme (volatilité " + pct(p.vol7) + ") et pas de forte baisse récente : 100 % de " + prod + ".";
 
-    const nx = $("pea-next"); nx.textContent = "";
+    const nx = $(k + "-next"); nx.textContent = "";
     const h20 = p.cloture / (1 + p.ecart_haut20), haut = "≈ " + nf0.format(h20 * (1 - s.frein_rapide_fin)), bas = "≈ " + nf0.format(h20 * (1 - s.frein_rapide));
-    if (p.frein_krach) next(nx, "↑", "Fin du frein de krach dès que le Nasdaq-100 repasse au-dessus de sa moyenne 200 séances ou revient à moins de 20 % de son plus haut sur 12 mois.");
+    if (p.frein_krach) next(nx, "↑", "Fin du frein de krach dès que le Nasdaq-100 repasse au-dessus de sa moyenne 200 séances ou revient à moins de 20 % de son plus haut sur 12 mois.");
     else {
-      if (p.part === 0.5) next(nx, "↑", "Remonter à 100 % : il faut à la fois une volatilité sous 30 % (aujourd'hui " + pct(p.vol7) + ")" +
-        (p.frein_rapide ? " et un Nasdaq-100 revenu à moins de 5 % de son plus haut des 20 séances, soit au-dessus de " + haut + " points (clôture : " + nf0.format(p.cloture) + ")." : "."));
-      if (p.part === 0) next(nx, "↑", "Remonter à 50 % : volatilité sous 50 % (aujourd'hui " + pct(p.vol7) + ").");
-      if (p.part === 1) next(nx, "↓", "Descendre à 50 % : volatilité au-dessus de 34 % (aujourd'hui " + pct(p.vol7) + "), ou clôture du Nasdaq-100 sous " + bas + " points (10 % sous son plus haut des 20 séances).");
-      if (p.part > 0) next(nx, "↓", "Descendre à 0 % : volatilité au-dessus de 60 %, ou frein de krach.");
+      if (p.part === 0.5) next(nx, "↑", "Remonter à 100 % : il faut à la fois une volatilité sous 30 % (aujourd'hui " + pct(p.vol7) + ")" +
+        (p.frein_rapide ? " et un Nasdaq-100 revenu à moins de 5 % de son plus haut des 20 séances, soit au-dessus de " + haut + " points (clôture : " + nf0.format(p.cloture) + ")." : "."));
+      if (p.part === 0) next(nx, "↑", "Remonter à 50 % : volatilité sous 50 % (aujourd'hui " + pct(p.vol7) + ").");
+      if (p.part === 1) next(nx, "↓", "Descendre à 50 % : volatilité au-dessus de 34 % (aujourd'hui " + pct(p.vol7) + "), ou clôture du Nasdaq-100 sous " + bas + " points (10 % sous son plus haut des 20 séances).");
+      if (p.part > 0) next(nx, "↓", "Descendre à 0 % : volatilité au-dessus de 60 %, ou frein de krach.");
     }
     next(nx, "•", "Tu reçois une notification le soir même si un ordre est à passer le lendemain.");
-    $("pea-next-lead").textContent = p.frein_krach ? "LQQ revient quand le frein de krach se lève (voir les seuils)."
-      : p.part === 0.5 ? "Retour à 100 % quand la volatilité passe sous 30 %" + (p.frein_rapide ? " et que le Nasdaq-100 remonte au-dessus de " + haut + " points" : "") + ". Passage à 0 % si la volatilité dépasse 60 %."
-      : p.part === 1 ? "Passage à 50 % si la volatilité dépasse 34 % ou si le Nasdaq-100 clôture sous " + bas + " points."
-      : "Retour à 50 % quand la volatilité passe sous 50 %.";
-  }
-
-  // ----------------------------------------------------------------- CTO
-  function renderCto() {
-    const c = E.cto, s = c.seuils, V = SC ? SC.V : null;
-    badge("cto-badge", etatCto(c.levier), libCto(c.levier));
-    $("cto-big").textContent = lev(c.levier);
-    $("cto-chg").textContent = changeC() ? "à partir de " + jour(E.prochaine) + " (avant : " + lev(c.levier_veille) + ")" : "";
-    const bar = $("cto-bar"); bar.textContent = "";
-    { const i = el("i"); i.style.width = s.part_mf * 100 + "%"; i.style.background = "var(--mf)"; bar.append(i); const j = el("i"); j.style.flex = "1"; j.style.background = "var(--rest)"; bar.append(j); }
-    const lg = $("cto-legend"); lg.textContent = "";
-    const item = (color, txt) => { const sp = el("span"); const sw = el("i", null, "sw"); sw.style.background = color; sp.append(sw, document.createTextNode(txt)); lg.append(sp); };
-    item("var(--mf)", "ETF managed futures " + pct0(s.part_mf) + (V ? " · " + eur(SC.mf) : ""));
-    item("var(--rest)", "Liquidités (marge) " + pct0(1 - s.part_mf) + (V ? " · " + eur(SC.cash) : ""));
-    $("cto-expo").style.width = Math.min(1, c.levier / 4) * 100 + "%";
-    $("cto-100").style.left = "calc(25% - 1px)";
-    const cap = $("cto-expo-cap"); cap.textContent = "Exposition au S&P 500 : ";
-    cap.append(el("b", pct0(c.levier) + " du compte" + (V ? " = " + Math.round(c.levier * V * SC.fx / (5 * SC.es)) + " MES" : "")));
-
-    const ck = $("cto-checks"); ck.textContent = "";
-    if (!SC) ck.append(check("info", "Simulation indisponible", "Les montants s'afficheront dès que les cours seront disponibles."));
-    else {
-      const parMes = SC.es * 5 / SC.fx, eff = SC.N * parMes / SC.V, a = attenteCto();
-      ck.append(check("info", eur(SC.V) + " : " + SC.N + " MES (levier effectif " + lev(eff) + ")",
-        "ETF managed futures " + eur(SC.mf) + ", liquidités " + eur(SC.cash) + ". 1 MES ≈ " + eur(parMes) + " (ES à " + nf0.format(SC.es) + "). Compte simulé au " + court(SC.last) + "."));
-      if (a) ck.append(check("todo", (a.dn === 0 ? "Garder " + a.Nn + " MES" : (a.dn > 0 ? "Acheter " : "Vendre ") + Math.abs(a.dn) + " MES pour finir à " + a.Nn) + " " + jour(E.prochaine),
-        "Juste avant la clôture américaine (" + c.heure_ordre + ", heure de Paris)."));
-      else ck.append(check("ok", "Rien à faire sur les futures", "On n'ajuste le nombre de contrats que si le levier change ou si l'écart atteint 1 contrat."));
-      const held = a ? a.Nn : SC.N, N1 = Math.round(SC.V * SC.fx / (5 * SC.es)), K = held - N1;
-      ck.append(K > 0
-        ? check("info", "Protection −5 % : vendre " + K + " MES sur " + held, "Ordre conditionnel à laisser en place chez IBKR : vente au marché de " + K + " MES si la variation du jour de l'ES atteint −5 %. À défaut, un stop vendeur sur " + K + " MES vers " + nf0.format(SC.es * 0.95) + " points, à remettre à jour chaque jour. Il ramène le levier à 1×.")
-        : check("info", "Pas d'ordre de protection nécessaire", "Le levier ne dépasse pas 1×."));
-    }
-
-    $("cto-why-title").textContent = "Pourquoi " + lev(c.levier) + " ?";
-    const w = $("cto-why"); w.textContent = "";
-    const vmax = Math.max(c.vol10, c.vol20);
-    why(w, "Agitation du S&P 500 (la plus forte volatilité sur 10 et 20 séances)", pct(vmax),
-      "Levier calculé = 40 % ÷ " + pct(vmax) + (c.tendance_haussiere ? "" : " ÷ 4") + " = " + lev2(c.levier_vise) + (0.4 / vmax > s.plafond ? " (plafonné à 4×)" : "") + ".", false);
-    why(w, "Tendance (écart à la moyenne 200 séances)", pct(c.ecart_mm200, true),
-      c.tendance_haussiere ? "Tendance haussière : pas de réduction." : "Tendance baissière : levier calculé divisé par 4.", !c.tendance_haussiere);
-    why(w, "Krach (−14 % sur 12 mois et sous la moyenne 200 séances)", c.frein_krach ? "oui" : "non", c.frein_krach ? "Frein de krach : levier 0." : "Pas de frein de krach.", c.frein_krach);
-    gauge(c);
-    $("cto-why-lead").textContent = c.frein_krach ? "Frein de krach : le S&P 500 a chuté de plus de 14 % et passé sous sa moyenne 200 séances, donc levier 0."
-      : "Ce soir, le levier calculé vaut " + lev2(c.levier_vise) + " (40 % ÷ volatilité de " + pct(vmax) + (c.tendance_haussiere ? "" : ", divisé par 4 car le S&P 500 est sous sa moyenne 200 séances") + "). " +
-        (changeC() ? "Il est sorti de la zone de maintien : la stratégie passe à " + lev(c.levier) + "." : "Il reste à moins de 1 de " + lev(c.levier) + " : la stratégie garde " + lev(c.levier) + ".");
-
-    const nx = $("cto-next"); nx.textContent = "";
-    const L = c.levier, f = c.tendance_haussiere ? 1 : s.tendance_baissiere, cible = s.cible * f;
-    if (c.frein_krach) next(nx, "↑", "Fin du frein de krach dès que le S&P 500 repasse au-dessus de sa moyenne 200 séances ou revient à moins de 14 % de son plus haut sur 12 mois.");
-    else {
-      if (L + s.ecart_min < s.plafond * f) next(nx, "↑", "Levier en hausse si la volatilité passe sous " + pct(cible / (L + s.ecart_min)) + " (aujourd'hui " + pct(vmax) + ") : levier calculé au-dessus de " + lev(L + s.ecart_min) + ".");
-      if (L - s.ecart_min > 0) next(nx, "↓", "Levier en baisse si la volatilité dépasse " + pct(cible / (L - s.ecart_min)) + " : levier calculé sous " + lev(L - s.ecart_min) + ".");
-      if (c.tendance_haussiere) {
-        const q = c.levier_vise * s.tendance_baissiere, niveau = c.mm200 * (1 + s.sortie_tendance);
-        next(nx, "↓", "Si le S&P 500 clôture sous ≈ " + nf0.format(niveau) + " points (2 % sous sa moyenne 200 séances ; clôture : " + nf0.format(c.cloture) + "), le levier calculé est divisé par 4 (≈ " + lev(q) + ")" +
-          (Math.abs(q - L) > s.ecart_min ? " et le levier retenu suit." : ", mais l'écart reste sous 1 : le levier retenu ne bouge pas."));
-      } else next(nx, "↑", "Si le S&P 500 clôture au-dessus de ≈ " + nf0.format(c.mm200 * (1 + s.retour_tendance)) + " points (1 % au-dessus de sa moyenne 200 séances), fin de la division par 4 : levier calculé ≈ " + lev(c.levier_vise / s.tendance_baissiere) + ".");
-      next(nx, "↓", "Krach : levier 0 après 3 clôtures à plus de 14 % sous le plus haut sur 12 mois et sous la moyenne 200 séances.");
-    }
-    next(nx, "•", "Pendant la séance, si le S&P 500 touche −5 % : l'ordre conditionnel ramène à 1× et tu reçois une alerte.");
-  }
-
-  function gauge(c) {
-    const svg = $("cto-gauge"), W = svg.clientWidth || 340, H = 86, padL = 14, padR = 14, max = 4;
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.textContent = "";
-    const ns = "http://www.w3.org/2000/svg", mk = (t, a, txt) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.append(e); return e; };
-    const x = v => padL + (W - padL - padR) * Math.max(0, Math.min(max, v)) / max, y = 44;
-    const L = c.levier, V = c.levier_vise, lo = Math.max(0, L - 1), hi = Math.min(max, L + 1);
-    mk("rect", { x: x(0), y: y - 5, width: x(max) - x(0), height: 10, rx: 5, fill: css("--surface-2"), stroke: css("--line") });
-    mk("rect", { x: x(lo), y: y - 5, width: Math.max(2, x(hi) - x(lo)), height: 10, rx: 5, fill: css("--accent-soft") });
-    for (let t = 0; t <= max; t++) mk("text", { x: x(t), y: H - 4, "text-anchor": t === 0 ? "start" : t === max ? "end" : "middle", "font-size": 11, fill: css("--muted") }, t + "×");
-    mk("rect", { x: x(L) - 2, y: y - 12, width: 4, height: 24, rx: 2, fill: css("--accent") });
-    mk("text", { x: x(L), y: 14, "text-anchor": x(L) < 70 ? "start" : x(L) > W - 70 ? "end" : "middle", "font-size": 12, "font-weight": 600, fill: css("--fg") }, "retenu " + lev(L));
-    mk("circle", { cx: x(V), cy: y, r: 5, fill: css("--surface"), stroke: css("--fg"), "stroke-width": 2 });
-    mk("text", { x: x(V), y: y + 22, "text-anchor": x(V) < 70 ? "start" : x(V) > W - 70 ? "end" : "middle", "font-size": 12, fill: css("--fg-2") }, "calculé " + lev2(V));
-    const s = c.seuils, f = c.tendance_haussiere ? 1 : s.tendance_baissiere, vUp = s.cible * f / (L + s.ecart_min), vDn = L - s.ecart_min > 0 ? s.cible * f / (L - s.ecart_min) : null;
-    $("cto-gauge-txt").textContent = "La stratégie garde " + lev(L) + " tant que le levier calculé reste dans la zone bleue (" + lev(lo) + " à " + lev(hi) + ")" +
-      (c.frein_krach ? "." : ", c'est-à-dire tant que la volatilité reste entre " + pct(vUp) + (vDn ? " et " + pct(vDn) : " et plus") + " (aujourd'hui " + pct(Math.max(c.vol10, c.vol20)) + ")" +
-      (c.tendance_haussiere ? " et que le S&P 500 ne clôture pas sous ≈ " + nf0.format(c.mm200 * (1 + s.sortie_tendance)) + " points" : "") + ".") +
-      " S'il en sort, elle passe au levier calculé du jour et tu reçois une notification. Le nombre de contrats suit toujours le levier retenu.";
+    $(k + "-next-lead").textContent = p.frein_krach ? prod + " revient quand le frein de krach se lève (voir les seuils)."
+      : p.part === 0.5 ? "Retour à 100 % quand la volatilité passe sous 30 %" + (p.frein_rapide ? " et que le Nasdaq-100 remonte au-dessus de " + haut + " points" : "") + ". Passage à 0 % si la volatilité dépasse 60 %."
+      : p.part === 1 ? "Passage à 50 % si la volatilité dépasse 34 % ou si le Nasdaq-100 clôture sous " + bas + " points."
+      : "Retour à 50 % quand la volatilité passe sous 50 %.";
   }
 
   function check(kind, title, sub) {
@@ -833,13 +705,11 @@ footer a { color: inherit; }
 
   function buildCharts() {
     if (!window.LightweightCharts || !H) { $("ch-pea").append(el("p", "Graphiques indisponibles (pas de connexion ?).", "empty")); return; }
-    for (const k of ["pea", "cto"]) if (charts[k]) charts[k].chart.remove();
-    const hp = H.pea, hc = H.cto;
+    for (const k of ["pea"]) if (charts[k]) charts[k].chart.remove();
+    const hp = H.pea;
     charts.pea = { key: "pea", h: hp, chart: strategyChart($("ch-pea"), hp, i => etatPea(hp.p[i], hp.f ? hp.f[i] : 0), hp.p, 1,
       v => Math.abs(v * 2 - Math.round(v * 2)) < 1e-6 && v > -1e-6 && v < 1 + 1e-6 ? nf0.format(v * 100) + " %" : "", [[0.5, true], [1, true]]) };
-    charts.cto = { key: "cto", h: hc, chart: strategyChart($("ch-cto"), hc, i => etatCto(hc.l[i]), hc.l, 4,
-      v => Math.abs(v - Math.round(v)) < 1e-6 && v > -1e-6 && v < 4 + 1e-6 ? nf0.format(v) + "×" : "", [[1, true], [2, false], [3, false], [4, true]], hc.v) };
-    for (const k of ["pea", "cto"]) {
+    for (const k of ["pea"]) {
       const C = charts[k];
       C.chart.subscribeCrosshairMove(param => { if (param && param.time) readout(C, param.time); });
       auDoigt(C.chart, $("ch-" + k), C.chart.__price, { d: C.h.d, v: C.h.c }, t => readout(C, t), false);
@@ -852,7 +722,7 @@ footer a { color: inherit; }
     const h = C.h, i = t == null ? h.d.length - 1 : idxOf(h, t), ro = $("ro-" + C.key); ro.textContent = "";
     ro.append(el("span", court(h.d[i]) + " · "));
     if (C.key === "pea") {
-      ro.append(el("b", "Nasdaq-100 " + nf0.format(h.c[i]))); ro.append(el("span", " · LQQ ")); ro.append(el("b", pct0(h.p[i])));
+      ro.append(el("b", "Nasdaq-100 " + nf0.format(h.c[i]))); ro.append(el("span", " · LQQ / QQQ3 ")); ro.append(el("b", pct0(h.p[i])));
       ro.append(el("span", " · " + libPea[etatPea(h.p[i], h.f ? h.f[i] : 0)].toLowerCase()));
     } else {
       ro.append(el("b", "S&P 500 " + nf0.format(h.c[i]))); ro.append(el("span", " · levier ")); ro.append(el("b", lev(h.l[i]))); ro.append(el("span", " · calculé " + lev2(h.v[i])));
@@ -900,12 +770,11 @@ footer a { color: inherit; }
     const m = $("maj"); m.textContent = "Clôture du " + jour(E.seance) + " · calculé le " + maj.toLocaleString("fr-FR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).replace(":", " h ");
     if (age > 4) { m.append(" · "); m.append(el("span", "dernier calcul ancien : regarde l'onglet Actions de GitHub", "stale")); }
   }
-  function renderAll() { if (!E) return; renderHeader(); renderToday(); renderComptes(); renderPea(); renderCto(); }
+  function renderAll() { if (!E) return; renderHeader(); renderToday(); renderComptes(); renderPart("pea"); renderPart("cto"); }
 
   { const y = store.get("suivi-periode"); if (y !== null && [0, 1, 5, 10, 20].includes(+y)) years = +y; }
   const rethemes = () => { renderAll(); if (H) buildCharts(); };
   if (window.matchMedia) { const mq = window.matchMedia("(prefers-color-scheme: dark)"); mq.addEventListener ? mq.addEventListener("change", rethemes) : mq.addListener(rethemes); }
-  let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => E && gauge(E.cto), 150); });
 
   const nocache = "?t=" + Date.now(), getJson = f => fetch(f + nocache).then(r => r.ok ? r.json() : null).catch(() => null);
   Promise.all([getJson("etat.json"), getJson("portefeuille.json")])

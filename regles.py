@@ -1,4 +1,5 @@
-"""Règles des deux stratégies, reprises des simulateurs (mêmes seuils, même ordre des tests).
+"""Règles des stratégies, reprises des simulateurs (mêmes seuils, même ordre des tests).
+Le PEA (LQQ) et le CTO (QQQ3 + managed futures) suivent le même signal sur le Nasdaq-100.
 
 Les fonctions prennent une liste de clôtures quotidiennes (de la plus ancienne à la plus récente)
 et rendent, pour chaque séance, l'état calculé sur la clôture de cette séance.
@@ -87,31 +88,7 @@ def signaux_pea(closes, p=PEA):
     return out
 
 
-# ---------------------------------------------------------------- CTO : futures S&P 500 version 2
-CTO = dict(cible=0.40, plafond=4.0, krach=0.14, sortie_tendance=-0.02, retour_tendance=0.01,
-           tendance_baissiere=0.25, ecart_min=1.0, coupe_circuit=0.05, part_mf=0.50)
-
-
-def signaux_cto(closes, p=CTO):
-    """Levier retenu après chaque clôture du S&P 500 (à appliquer à la clôture de la séance suivante)."""
-    v10, v20 = volatilites(closes, 10), volatilites(closes, 20)
-    ma, br = moyenne_mobile(closes), frein_krach(closes, p['krach'])
-    on, lev, out = True, 0.0, []
-    for i, c in enumerate(closes):
-        if ma[i] > 0:
-            rel = c / ma[i] - 1
-            if on and rel < p['sortie_tendance']:
-                on = False
-            elif not on and rel > p['retour_tendance']:
-                on = True
-        v = max(v10[i], v20[i])
-        vise = min(p['plafond'], p['cible'] / v) if v > 0 else 0.0
-        if not on:
-            vise *= p['tendance_baissiere']
-        if br[i]:
-            lev = 0.0
-        elif abs(vise - lev) > p['ecart_min']:
-            lev = vise
-        out.append(dict(levier=lev, levier_vise=vise, vol10=v10[i], vol20=v20[i], mm200=ma[i],
-                        tendance_haussiere=on, frein_krach=br[i]))
-    return out
+# ---------------------------------------------------------------- CTO : QQQ3 + ETF managed futures
+# Même règle et même signal que le PEA (simulateur « QQQ3 et LQQ ») : la part de QQQ3 (Nasdaq-100 ×3) suit la
+# part de LQQ (100 %, 50 % ou 0 %), le reste du compte est en ETF managed futures. Pas de coupe-circuit.
+CTO = dict(PEA, produit="QQQ3", levier_produit=3, reste="ETF managed futures")
