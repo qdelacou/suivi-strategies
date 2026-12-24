@@ -1,17 +1,17 @@
 {
- "maj": "2026-12-24T02:46+01:00",
- "seance": "2026-12-23",
- "prochaine": "2026-12-24",
+ "maj": "2026-12-24T22:40+01:00",
+ "seance": "2026-12-24",
+ "prochaine": "2026-12-25",
  "pea": {
-  "seance": "2026-12-23",
-  "cloture": 27865.04296875,
-  "variation": 0.012234089840490014,
-  "plus_bas": -0.004157020743385198,
-  "part": 0.5,
+  "seance": "2026-12-24",
+  "cloture": 28003.51171875,
+  "variation": 0.004969404705997826,
+  "plus_bas": 0.002630494361073543,
+  "part": 1.0,
   "part_veille": 0.5,
-  "palier_vol": 0.5,
-  "vol7": 0.3063255179432639,
-  "ecart_haut20": -0.0011784732774725581,
+  "palier_vol": 1.0,
+  "vol7": 0.28078790594102015,
+  "ecart_haut20": 0.0,
   "frein_rapide": false,
   "frein_krach": false,
   "coupe_circuit": false,
@@ -28,15 +28,15 @@
   }
  },
  "cto": {
-  "seance": "2026-12-23",
-  "cloture": 27865.04296875,
-  "variation": 0.012234089840490014,
-  "plus_bas": -0.004157020743385198,
-  "part": 0.5,
+  "seance": "2026-12-24",
+  "cloture": 28003.51171875,
+  "variation": 0.004969404705997826,
+  "plus_bas": 0.002630494361073543,
+  "part": 1.0,
   "part_veille": 0.5,
-  "palier_vol": 0.5,
-  "vol7": 0.3063255179432639,
-  "ecart_haut20": -0.0011784732774725581,
+  "palier_vol": 1.0,
+  "vol7": 0.28078790594102015,
+  "ecart_haut20": 0.0,
   "frein_rapide": false,
   "frein_krach": false,
   "produit": "QQQ3",
@@ -55,9 +55,32 @@
    "reste": "ETF managed futures"
   }
  },
- "actions": [],
+ "actions": [
+  {
+   "compte": "PEA",
+   "titre": "PEA : LQQ de 50 % à 100 %",
+   "texte": "Remonter la part de LQQ de 50 % à 100 % du PEA (le reste en ETF monétaire), vendredi 25 décembre sur Euronext, de préférence entre 17 h et 17 h 25. Raison : volatilité du Nasdaq-100 sur 7 séances à 28,1 %."
+  },
+  {
+   "compte": "CTO",
+   "titre": "CTO : QQQ3 de 50 % à 100 %",
+   "texte": "Remonter la part de QQQ3 de 50 % à 100 % du CTO (le reste en ETF managed futures), vendredi 25 décembre chez IBKR (QQQ3 à Milan en euros), de préférence entre 17 h et 17 h 25. Raison : volatilité du Nasdaq-100 sur 7 séances à 28,1 %."
+  }
+ ],
  "alertes": [],
  "journal": [
+  {
+   "seance": "2026-12-24",
+   "compte": "CTO",
+   "titre": "CTO : QQQ3 de 50 % à 100 %",
+   "texte": "Remonter la part de QQQ3 de 50 % à 100 % du CTO (le reste en ETF managed futures), vendredi 25 décembre chez IBKR (QQQ3 à Milan en euros), de préférence entre 17 h et 17 h 25. Raison : volatilité du Nasdaq-100 sur 7 séances à 28,1 %."
+  },
+  {
+   "seance": "2026-12-24",
+   "compte": "PEA",
+   "titre": "PEA : LQQ de 50 % à 100 %",
+   "texte": "Remonter la part de LQQ de 50 % à 100 % du PEA (le reste en ETF monétaire), vendredi 25 décembre sur Euronext, de préférence entre 17 h et 17 h 25. Raison : volatilité du Nasdaq-100 sur 7 séances à 28,1 %."
+  },
   {
    "seance": "2026-12-17",
    "compte": "CTO",
